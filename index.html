@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Brototype – Software Engineering Career Program</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Optional: Poppins font (feel free to keep/remove) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      /* Color palette - uniform black theme */
+      --color-bg: #000000;
+      --color-bg-elevated: #000000;
+      --color-bg-soft: #000000;
+      --color-primary: #ff4336;
+      --color-primary-strong: #ff5545;
+      --color-accent: #f4c430;
+      --color-accent-soft: rgba(244, 196, 48, 0.18);
+      --color-border-subtle: rgba(255, 255, 255, 0.06);
+      --color-text: #ffffff;
+      --color-text-muted: #a3a7b7;
+      --color-chip-bg: #000000;
+
+      --font-sans: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+        "Inter", "SF Pro Text", "Segoe UI", sans-serif;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.7);
+      --container-width: 1120px;
+      --nav-height: 72px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--color-text);
+      background: #000000;
+      scroll-behavior: smooth;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-width);
+      margin: 0 auto;
+      padding-inline: 1.25rem;
+    }
+
+    /* Header / Nav -------------------------------------------------------- */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: #000000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--nav-height);
+    }
+
+    .nav__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .nav__logo-mark {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav__logo-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav__links {
+      display: none;
+      gap: 2rem;
+      align-items: center;
+      font-size: 0.95rem;
+      position: relative;
+    }
+
+    .nav__link {
+      color: var(--color-text-muted);
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav__link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f4c430, #ff4336);
+      transition: width 0.2s ease;
+    }
+
+    .nav__link:hover {
+      color: #fff;
+    }
+
+    .nav__link:hover::after {
+      width: 100%;
+    }
+
+    .nav__cta {
+      padding: 0.7rem 1.4rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      font-weight: 600;
+      background: linear-gradient(
+        135deg,
+        var(--color-primary),
+        var(--color-primary-strong)
+      );
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 14px 40px rgba(255, 67, 54, 0.6);
+      font-size: 0.9rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .nav__cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 50px rgba(255, 67, 54, 0.8);
+    }
+
+    /* Hamburger button */
+
+    .nav-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nav-toggle__lines {
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: #fff;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    .nav-toggle__lines::before,
+    .nav-toggle__lines::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: #fff;
+      transition: transform 0.2s ease, top 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-toggle__lines::before {
+      top: -6px;
+    }
+
+    .nav-toggle__lines::after {
+      top: 6px;
+    }
+
+    .nav-toggle--open .nav-toggle__lines {
+      background: transparent;
+    }
+
+    .nav-toggle--open .nav-toggle__lines::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    .nav-toggle--open .nav-toggle__lines::after {
+      top: 0;
+      transform: rotate(-45deg);
+    }
+
+    .nav__links--open {
+      display: flex !important;
+      flex-direction: column;
+      position: absolute;
+      inset-inline: 1.25rem;
+      top: calc(var(--nav-height) + 0.5rem);
+      padding: 1rem 1.25rem 1.25rem;
+      border-radius: 20px;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .nav__links--open .nav__cta-desktop {
+      margin-top: 0.75rem;
+      width: 100%;
+    }
+
+    .nav__cta-desktop {
+      display: none;
+    }
+
+    /* Hero Section -------------------------------------------------------- */
+
+    main {
+      padding-bottom: 4rem;
+    }
+
+    .hero {
+      padding: 2.8rem 0 3.8rem;
+    }
+
+    .hero__wrapper {
+      display: grid;
+      gap: 2.6rem;
+      align-items: flex-start;
+    }
+
+    .hero__badge-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-pill);
+      background: var(--color-chip-bg);
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .chip--accent {
+      background: var(--color-accent-soft);
+      color: #ffe388;
+    }
+
+    .chip__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #42e695;
+    }
+
+    .hero__title {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      line-height: 1.08;
+      margin: 0 0 1rem;
+    }
+
+    .hero__subtitle {
+      max-width: 36rem;
+      color: var(--color-text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero__background-selector {
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__background-label {
+      font-size: 0.9rem;
+      color: var(--color-text);
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .hero__background-buttons {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .pill-toggle {
+      flex: 1 1 140px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.75rem 1.1rem;
+      background: #000000;
+      color: var(--color-text-muted);
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .pill-toggle--active {
+      background: rgba(255, 67, 54, 0.18);
+      border-color: var(--color-primary);
+      color: #fff;
+    }
+
+    .pill-toggle__dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pill-toggle--active .pill-toggle__dot {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+    }
+
+    .pill-toggle--active .pill-toggle__dot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 1px;
+    }
+
+    .hero__stat-highlight {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.4rem 1.6rem;
+      border-radius: 18px;
+      background: rgba(255, 67, 54, 0.12);
+      border: 1px solid rgba(255, 67, 54, 0.2);
+      margin-bottom: 1.75rem;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .hero__stat-highlight strong {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ff5545;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .hero__stat-highlight span {
+      font-size: 0.88rem;
+      color: var(--color-text);
+      line-height: 1.5;
+      display: block;
+    }
+
+    .hero__cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn {
+      border-radius: var(--radius-pill);
+      border: none;
+      padding: 0.9rem 1.8rem;
+      background: linear-gradient(
+        135deg,
+        var(--color-primary),
+        var(--color-primary-strong)
+      );
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 18px 50px rgba(255, 67, 54, 0.75);
+      transition: transform 0.18s ease, box-shadow 0.18s ease,
+        filter 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 22px 60px rgba(255, 67, 54, 0.9);
+      filter: brightness(1.05);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--color-text-muted);
+      box-shadow: none;
+    }
+
+    .btn--ghost:hover {
+      background: rgba(255, 255, 255, 0.04);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      color: #fff;
+    }
+
+    .hero__note {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+    }
+
+    .hero__visual {
+      border-radius: 32px;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-soft);
+      max-width: 520px;
+      margin-inline: auto;
+      backdrop-filter: blur(22px);
+    }
+
+    .hero__poster {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #111;
+      aspect-ratio: 3 / 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero__poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Generic section layout --------------------------------------------- */
+
+    .section {
+      padding: 3.2rem 0;
+    }
+
+    .section--elevated {
+      background: #000000;
+    }
+
+    .section__title {
+      font-size: 1.7rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .section__subtitle {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      margin: 0;
+    }
+
+    /* Career Expert / Form ----------------------------------------------- */
+
+    .expert {
+      border-radius: var(--radius-lg);
+      padding: 1.9rem 1.5rem;
+      background: #000000;
+      border: 1px solid var(--color-border-subtle);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 1.7rem;
+      backdrop-filter: blur(20px);
+    }
+
+    .expert__media-stack {
+      display: none;
+      gap: 0.9rem;
+    }
+
+    .expert__thumb {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #111;
+      aspect-ratio: 16 / 9;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .expert__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .expert__form {
+      background: #000000;
+      border-radius: 24px;
+      padding: 1.4rem 1.2rem 1.6rem;
+      border: 1px solid var(--color-border-subtle);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .expert__form-title {
+      font-size: 1.12rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 0.9rem;
+      margin-bottom: 1.1rem;
+      flex: 1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+    }
+
+    .field label {
+      color: var(--color-text-muted);
+    }
+
+    .field input,
+    .field select {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #000000;
+      padding: 0.75rem 0.95rem;
+      color: #fff;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .field input::placeholder {
+      color: rgba(163, 167, 183, 0.75);
+    }
+
+    .field--inline {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .phone-prefix {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 999px;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .phone-prefix span {
+      font-size: 0.8rem;
+    }
+
+    .field--inline input {
+      flex: 1;
+    }
+
+    .expert__form-note {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .field--full {
+      width: 100%;
+    }
+
+    /* Video / Program Highlights ----------------------------------------- */
+
+    .video-section {
+      display: grid;
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .video-section__thumb {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #111;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      aspect-ratio: 16 / 9;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .video-section__thumb iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .video-section__title {
+      font-size: 1.7rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .video-section__list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.4rem;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    .video-section__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+
+    .video-section__item-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 2px solid #42e695;
+      display: grid;
+      place-items: center;
+      margin-top: 0.08rem;
+      flex-shrink: 0;
+    }
+
+    .video-section__item-icon::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #42e695;
+    }
+
+    /* Courses Section ----------------------------------------------------- */
+
+    .section__heading-center {
+      text-align: center;
+      margin-bottom: 1.7rem;
+    }
+
+    .courses-grid {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .card {
+      background: var(--color-bg-elevated);
+      border-radius: 20px;
+      padding: 1rem 1rem 1.1rem;
+      border: 1px solid var(--color-border-subtle);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);
+      transition: transform 0.2s ease, box-shadow 0.2s ease,
+        border-color 0.2s ease;
+      backdrop-filter: blur(14px);
+    }
+
+    .card__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-bottom: 0.4rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .card__meta-pill {
+      padding: 0.2rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .card__title {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .card__desc {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    .card__link {
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .card__link::after {
+      content: "→";
+      font-size: 0.9rem;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Success Stories ----------------------------------------------------- */
+
+    .stories-grid {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .story-card {
+      background: var(--color-bg-elevated);
+      border-radius: 22px;
+      border: 1px solid var(--color-border-subtle);
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease,
+        border-color 0.2s ease;
+      backdrop-filter: blur(14px);
+    }
+
+    .story-card__thumb {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #111;
+    }
+
+    .story-card__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story-card__thumb iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 22px 22px 0 0;
+    }
+
+    .story-card__play {
+      position: absolute;
+      inset: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: #ff0000;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.9);
+      border: none;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    .story-card__play::before {
+      content: "";
+      border-style: solid;
+      border-width: 7px 0 7px 12px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 3px;
+    }
+
+    .story-card__body {
+      padding: 0.75rem 0.9rem 0.9rem;
+      font-size: 0.82rem;
+    }
+
+    .story-card__name {
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .story-card__role {
+      color: var(--color-text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .story-card__tagline {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+    }
+
+    .story-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.9);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Carousel for mobile (courses & stories) ----------------------------- */
+
+    .carousel {
+      position: relative;
+    }
+
+    .carousel__track {
+      display: grid;
+      grid-auto-flow: column;
+      gap: 1rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1px;
+    }
+
+    .carousel--reverse .carousel__track {
+      direction: rtl;
+    }
+
+    .carousel--reverse .carousel__track > * {
+      direction: ltr;
+    }
+
+    .carousel__track > * {
+      scroll-snap-align: start;
+      min-width: min(260px, 80vw);
+    }
+
+    .carousel__controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .carousel__btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #000000;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .carousel__btn[disabled] {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    /* Footer -------------------------------------------------------------- */
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 1.8rem 0 2.4rem;
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      background: #000000;
+    }
+
+    .footer__inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+    }
+
+    .footer__links a {
+      color: var(--color-text-muted);
+    }
+
+    .footer__right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .footer__badge {
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* Scroll reveal base state ------------------------------------------- */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal--visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Media Queries ------------------------------------------------------- */
+
+    @media (min-width: 640px) {
+      .hero__wrapper {
+        grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+        align-items: center;
+      }
+
+      .expert {
+        padding: 2rem 2rem 2.1rem;
+      }
+
+      .video-section {
+        grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      }
+
+      .courses-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .carousel__track {
+        overflow: visible;
+        grid-auto-flow: row;
+      }
+
+      .carousel__track > * {
+        min-width: 0;
+      }
+
+      .carousel__controls {
+        display: none;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .expert {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      }
+
+      .expert__media-stack {
+        display: grid;
+      }
+
+      .expert__form {
+        padding: 1.6rem 1.6rem 1.7rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field--full {
+        grid-column: 1;
+      }
+
+      .nav__links {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: none;
+      }
+
+      .nav__cta-desktop {
+        display: inline-flex;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        padding-top: 3.4rem;
+      }
+
+      .hero__title {
+        font-size: 3.1rem;
+      }
+
+      .courses-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stories-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .footer__inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header>
+    <div class="container nav">
+      <a href="#top" class="nav__brand">
+        <span class="nav__logo-mark">
+          <img src="Assets/logo.png" alt="Brototype Logo" />
+        </span>
+        <span>Brototype</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary navigation">
+        <a href="#hero" class="nav__link">Home</a>
+        <a href="#courses" class="nav__link">Courses</a>
+        <a href="#stories" class="nav__link">Success Stories</a>
+        <a href="#contact" class="nav__link">Contact</a>
+        <button class="nav__cta nav__cta-desktop" id="apply-now-btn">Apply Now</button>
+      </nav>
+
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span class="nav-toggle__lines"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="container hero__wrapper">
+        <div class="hero__content reveal">
+          <div class="hero__badge-row">
+            <div class="chip">
+              <span class="chip__dot"></span>
+              <span>2250+ Students Placed</span>
+            </div>
+            <div class="chip chip--accent">₹40K / month Avg Salary</div>
+          </div>
+
+          <h1 class="hero__title">Want to Become a Software Engineer?</h1>
+          <p class="hero__subtitle">
+            If you know how to read and write in English and have the basic
+            knowledge of arithmetic, you can build a high-paying career in
+            software engineering with the right mentorship and consistency.
+          </p>
+
+          <div class="hero__background-selector">
+            <p class="hero__background-label">What’s your background?</p>
+            <div class="hero__background-buttons" role="tablist">
+              <button
+                class="pill-toggle pill-toggle--active"
+                data-background="it"
+                role="tab"
+                aria-selected="true"
+              >
+                <span class="pill-toggle__dot"></span>
+                I’m from an IT background
+              </button>
+              <button
+                class="pill-toggle"
+                data-background="non-it"
+                role="tab"
+                aria-selected="false"
+              >
+                <span class="pill-toggle__dot"></span>
+                I’m from a non-IT background
+              </button>
+            </div>
+          </div>
+
+          <div class="hero__stat-highlight" id="stat-highlight">
+            <strong id="stat-number">658 Students</strong>
+            <span id="stat-text">With IT Background Have Already Placed From Brocamp</span>
+          </div>
+
+          <div class="hero__cta-row">
+            <button class="btn" id="career-path-btn">Show Me a Career Path</button>
+          </div>
+        </div>
+
+        <aside
+          class="hero__visual reveal"
+          aria-label="Brototype awards and recognition"
+        >
+          <div class="hero__poster">
+            <!-- Free online image (Unsplash) -->
+            <img
+              src="Assets/Frame 1.png"
+              alt="Brototype mentors receiving an IT training award"
+              loading="lazy"
+            />
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Career Expert / Form Section -->
+    <section id="contact" class="section section--elevated">
+      <div class="container">
+        <div class="expert reveal">
+          <div>
+            <h2 class="section__title">
+              Talk to Our Career Experts to Help You Find a Suitable Career Path
+            </h2>
+
+            <div class="expert__media-stack" aria-hidden="true">
+              <div class="expert__thumb">
+                <img
+                  src="Assets/1.jpg"
+                  alt="Brototype students"
+                  loading="lazy"
+                />
+              </div>
+              <div class="expert__thumb">
+                <img
+                  src="Assets/2.jpg"
+                  alt="Brototype mentors"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+
+          <aside class="expert__form">
+            <h3 class="expert__form-title">Get a Free Career Consultation</h3>
+            <form class="form-grid" novalidate>
+              <div class="field field--full">
+                <label for="name">Name</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  placeholder="Enter your name here"
+                />
+              </div>
+
+              <div class="field field--full">
+                <label for="phone">Contact number</label>
+                <div class="field--inline">
+                  <div class="phone-prefix">
+                    <span>🇮🇳</span>
+                    <span>+91</span>
+                  </div>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    placeholder="Your phone number"
+                    inputmode="tel"
+                  />
+                </div>
+              </div>
+
+              <div class="field field--full">
+                <label for="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="e.g. demo@gmail.com"
+                />
+              </div>
+
+              <div class="field field--full">
+                <label for="background">What best describes you?</label>
+                <select id="background" name="background">
+                  <option value="">Select</option>
+                  <option value="student">College Student</option>
+                  <option value="working-it">Working Professional – IT</option>
+                  <option value="working-non-it">
+                    Working Professional – Non-IT
+                  </option>
+                  <option value="fresher">Fresher / Job Seeker</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn field--full">
+                Talk to Our Career Expert
+              </button>
+            </form>
+            <p class="expert__form-note">
+              By submitting this form, you agree to be contacted by our team via
+              WhatsApp, phone, and email.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+<!-- Video / Program Highlights -->
+<section class="section">
+  <div class="container video-section">
+    <div class="video-section__thumb reveal">
+      <!-- Responsive YouTube iframe; radius handled by CSS -->
+      <iframe
+        width="560"
+        height="315"
+        src="https://www.youtube.com/embed/3YNspKWK_5A?si=T2_zKuKTL4_bt7Ah"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <div class="reveal">
+      <h2 class="video-section__title">
+        Do You Want to Know How They Built Their Career? Watch This Video
+      </h2>
+      <ul class="video-section__list">
+        <li class="video-section__item">
+          <span class="video-section__item-icon"></span>
+          <span>12-month intensive training program with outcome-based tasks.</span>
+        </li>
+        <li class="video-section__item">
+          <span class="video-section__item-icon"></span>
+          <span>Available both in-house and online for flexible learning.</span>
+        </li>
+        <li class="video-section__item">
+          <span class="video-section__item-icon"></span>
+          <span>Motivated individuals ready to work hard and learn from mentors.</span>
+        </li>
+        <li class="video-section__item">
+          <span class="video-section__item-icon"></span>
+          <span>Build a high-paying career in software engineering.</span>
+        </li>
+      </ul>
+      <button class="btn">Watch More Success Stories</button>
+    </div>
+  </div>
+</section>
+
+       
+
+    <!-- Courses / Curriculum -->
+    <section id="courses" class="section section--elevated">
+      <div class="container">
+        <div class="section__heading-center reveal">
+          <h2 class="section__title">Our Courses</h2>
+          <p class="section__subtitle">
+            Choose from industry-relevant programs designed to make you job-ready.
+          </p>
+        </div>
+
+        <!-- On mobile, this behaves like a scrollable carousel -->
+        <div class="carousel" data-carousel>
+          <div class="courses-grid carousel__track">
+            <!-- Card 1 -->
+            <article class="card reveal">
+              <div class="card__meta">
+                <span class="card__meta-pill">Duration: 1 Year</span>
+                <span>Web Development</span>
+              </div>
+              <h3 class="card__title">Web Development</h3>
+              <p class="card__desc">
+                Kickstart Your Journey As A Full-Stack Web Developer. This Course Teaches You How To Build Responsive, User-Friendly Websites And Modern.
+              </p>
+              <div class="card__footer">
+                <span></span>
+                <a href="#" class="card__link">Learn More →</a>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="card reveal">
+              <div class="card__meta">
+                <span class="card__meta-pill">Duration: 1 Year</span>
+                <span>Mobile App Development</span>
+              </div>
+              <h3 class="card__title">Mobile App Development</h3>
+              <p class="card__desc">
+                Master The Art Of Building Native And Cross-Platform Mobile Applications. Learn To Create Engaging Mobile Experiences For iOS And Android Platforms.
+              </p>
+              <div class="card__footer">
+                <span></span>
+                <a href="#" class="card__link">Learn More →</a>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="card reveal">
+              <div class="card__meta">
+                <span class="card__meta-pill">Duration: 1 Year</span>
+                <span>Cyber Security</span>
+              </div>
+              <h3 class="card__title">Cyber Security</h3>
+              <p class="card__desc">
+                Protect Digital Assets And Master Cybersecurity Fundamentals. Learn Ethical Hacking, Network Security, And Defense Strategies To Secure Modern Systems.
+              </p>
+              <div class="card__footer">
+                <span></span>
+                <a href="#" class="card__link">Learn More →</a>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="card reveal">
+              <div class="card__meta">
+                <span class="card__meta-pill">Duration: 1 Year</span>
+                <span>AI / Machine Learning</span>
+              </div>
+              <h3 class="card__title">AI / Machine Learning</h3>
+              <p class="card__desc">
+                Dive Into Artificial Intelligence And Machine Learning. Build Intelligent Systems, Predictive Models, And AI-Powered Applications That Transform Industries.
+              </p>
+              <div class="card__footer">
+                <span></span>
+                <a href="#" class="card__link">Learn More →</a>
+              </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="card reveal">
+              <div class="card__meta">
+                <span class="card__meta-pill">Duration: 1 Year</span>
+                <span>Game Development</span>
+              </div>
+              <h3 class="card__title">Game Development</h3>
+              <p class="card__desc">
+                Create Immersive Gaming Experiences From Concept To Launch. Learn Game Engines, 2D/3D Design, And Programming To Build Engaging Interactive Games.
+              </p>
+              <div class="card__footer">
+                <span></span>
+                <a href="#" class="card__link">Learn More →</a>
+              </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article class="card reveal">
+              <div class="card__meta">
+                <span class="card__meta-pill">Duration: 1 Year</span>
+                <span>Data Science</span>
+              </div>
+              <h3 class="card__title">Data Science</h3>
+              <p class="card__desc">
+                Transform Raw Data Into Actionable Insights. Master Data Analysis, Visualization, And Machine Learning To Drive Data-Driven Business Decisions.
+              </p>
+              <div class="card__footer">
+                <span></span>
+                <a href="#" class="card__link">Learn More →</a>
+              </div>
+            </article>
+
+            <!-- Card 7 -->
+            <article class="card reveal">
+              <div class="card__meta">
+                <span class="card__meta-pill">Duration: 1 Year</span>
+                <span>Blockchain</span>
+              </div>
+              <h3 class="card__title">Blockchain</h3>
+              <p class="card__desc">
+                Explore Decentralized Technologies And Cryptocurrency Fundamentals. Learn To Build Smart Contracts, dApps, And Blockchain-Based Solutions.
+              </p>
+              <div class="card__footer">
+                <span></span>
+                <a href="#" class="card__link">Learn More →</a>
+              </div>
+            </article>
+
+            <!-- Card 8 -->
+            <article class="card reveal">
+              <div class="card__meta">
+                <span class="card__meta-pill">Duration: 1 Year</span>
+                <span>Augmented Reality / Virtual Reality</span>
+              </div>
+              <h3 class="card__title">Augmented Reality / Virtual Reality</h3>
+              <p class="card__desc">
+                Design And Develop Immersive AR/VR Experiences. Learn To Create Virtual Worlds, Interactive Simulations, And Next-Generation Digital Experiences.
+              </p>
+              <div class="card__footer">
+                <span></span>
+                <a href="#" class="card__link">Learn More →</a>
+              </div>
+            </article>
+
+            <!-- Card 9 -->
+            <article class="card reveal">
+              <div class="card__meta">
+                <span class="card__meta-pill">Duration: 1 Year</span>
+                <span>Software Testing</span>
+              </div>
+              <h3 class="card__title">Software Testing</h3>
+              <p class="card__desc">
+                Ensure Quality And Reliability Through Comprehensive Testing. Master Manual And Automation Testing Techniques To Deliver Flawless Software Products.
+              </p>
+              <div class="card__footer">
+                <span></span>
+                <a href="#" class="card__link">Learn More →</a>
+              </div>
+            </article>
+
+            <!-- Card 10 -->
+            <article class="card reveal">
+              <div class="card__meta">
+                <span class="card__meta-pill">Duration: 1 Year</span>
+                <span>DevOps Engineering</span>
+              </div>
+              <h3 class="card__title">DevOps Engineering</h3>
+              <p class="card__desc">
+                Bridge Development And Operations For Seamless Deployment. Master CI/CD Pipelines, Cloud Infrastructure, And Containerization Technologies.
+              </p>
+              <div class="card__footer">
+                <span></span>
+                <a href="#" class="card__link">Learn More →</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="carousel__controls">
+            <button
+              class="carousel__btn"
+              data-carousel-prev
+              aria-label="Previous"
+            >
+              ‹
+            </button>
+            <button
+              class="carousel__btn"
+              data-carousel-next
+              aria-label="Next"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section id="stories" class="section">
+      <div class="container">
+        <div class="section__heading-center reveal">
+          <h2 class="section__title">Success Stories</h2>
+          <p class="section__subtitle">
+            Hear from people who transformed their careers with Brototype.
+          </p>
+        </div>
+
+        <!-- Scrollable carousel on small viewports -->
+        <div class="carousel" data-carousel>
+          <div class="stories-grid carousel__track">
+            <!-- Story 1 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/_PbNBrcNwr4?rel=0"
+                  title="Success Story Video 1"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+
+
+
+            <!-- Story 3 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/IdfIC58rhyc?rel=0"
+                  title="Success Story Video 3"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+
+            <!-- Story 4 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/nOZKgTfBcVg?rel=0"
+                  title="Success Story Video 4"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+
+            <!-- Story 5 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/KANHM6-nFUw?rel=0"
+                  title="Success Story Video 5"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+
+            <!-- Story 6 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/UxgwKmNtc94?rel=0"
+                  title="Success Story Video 6"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+
+            <!-- Story 7 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/rp7GfSBEVCY?rel=0"
+                  title="Success Story Video 7"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+
+            <!-- Story 8 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/nk6raLvBl3I?rel=0"
+                  title="Success Story Video 8"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+
+            <!-- Story 9 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/06OzierOXss?rel=0"
+                  title="Success Story Video 9"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="carousel__controls">
+            <button
+              class="carousel__btn"
+              data-carousel-prev
+              aria-label="Previous"
+            >
+              ‹
+            </button>
+            <button
+              class="carousel__btn"
+              data-carousel-next
+              aria-label="Next"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+
+        <!-- Reverse scrolling carousel on mobile -->
+        <div class="carousel carousel--reverse" data-carousel style="margin-top: 1.7rem;">
+          <div class="stories-grid carousel__track">
+            <!-- Story 10 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/eG8CQVIYHs0?rel=0"
+                  title="Success Story Video 10"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+
+            <!-- Story 11 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/Qw-xCfkRsJY?rel=0"
+                  title="Success Story Video 11"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+
+            <!-- Story 12 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/Fh2SI7iD8wc?rel=0"
+                  title="Success Story Video 12"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+
+            <!-- Story 13 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/8041o_qBaQE?rel=0"
+                  title="Success Story Video 13"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+
+            <!-- Story 14 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/kUlEoySyKxo?rel=0"
+                  title="Success Story Video 14"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+
+            <!-- Story 15 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/FO5fzmcDp84?rel=0"
+                  title="Success Story Video 15"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+
+            <!-- Story 16 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/2lxDCArpwvk?rel=0"
+                  title="Success Story Video 16"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+
+            <!-- Story 17 -->
+            <article class="story-card reveal">
+              <div class="story-card__thumb">
+                <iframe
+                  src="https://www.youtube.com/embed/iv_UB_TWZP4?rel=0"
+                  title="Success Story Video 17"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="story-card__body">
+                <div class="story-card__name">Success Story</div>
+                <div class="story-card__role">
+                  Brototype Alumni Success Story
+                </div>
+                <p class="story-card__tagline">
+                  Watch how our students transformed their careers.
+                </p>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="carousel__controls">
+            <button
+              class="carousel__btn"
+              data-carousel-prev
+              aria-label="Previous"
+            >
+              ‹
+            </button>
+            <button
+              class="carousel__btn"
+              data-carousel-next
+              aria-label="Next"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer__inner">
+      <div>
+        <div class="nav__brand" style="margin-bottom: 0.4rem">
+          <span class="nav__logo-mark">
+            <img src="Assets/logo.png" alt="Brototype Logo" />
+          </span>
+          <span>Brototype</span>
+        </div>
+        <div>&copy; <span id="year"></span> Brototype. All rights reserved.</div>
+      </div>
+
+      <div class="footer__right">
+        <div class="footer__links">
+          <a href="#hero">Home</a>
+          <a href="#courses">Courses</a>
+          <a href="#stories">Success Stories</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <span class="footer__badge"
+          >No.1 IT Training Institute in Kerala</span
+        >
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation toggle
+    (function () {
+      const toggle = document.querySelector(".nav-toggle");
+      const links = document.querySelector(".nav__links");
+
+      if (!toggle || !links) return;
+
+      toggle.addEventListener("click", () => {
+        links.classList.toggle("nav__links--open");
+        toggle.classList.toggle("nav-toggle--open");
+      });
+
+      links.addEventListener("click", (event) => {
+        if (event.target.matches("a")) {
+          links.classList.remove("nav__links--open");
+          toggle.classList.remove("nav-toggle--open");
+        }
+      });
+    })();
+
+    // Background pill toggle (IT / Non-IT) - simple visual state
+    (function () {
+      const toggles = document.querySelectorAll(".pill-toggle");
+      const statNumber = document.getElementById("stat-number");
+      const statText = document.getElementById("stat-text");
+      
+      const stats = {
+        "it": {
+          number: "658 Students",
+          text: "With IT Background Have Already Placed From Brocamp"
+        },
+        "non-it": {
+          number: "1604 Students",
+          text: "With Non-IT Background Have Already Placed From Brocamp"
+        }
+      };
+      
+      function updateStat(background) {
+        if (statNumber && statText && stats[background]) {
+          statNumber.textContent = stats[background].number;
+          statText.textContent = stats[background].text;
+        }
+      }
+      
+      toggles.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          toggles.forEach((b) => {
+            b.classList.remove("pill-toggle--active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("pill-toggle--active");
+          btn.setAttribute("aria-selected", "true");
+          
+          const background = btn.getAttribute("data-background");
+          updateStat(background);
+        });
+      });
+      
+      const activeToggle = document.querySelector(".pill-toggle--active");
+      if (activeToggle) {
+        const background = activeToggle.getAttribute("data-background");
+        updateStat(background);
+      }
+    })();
+
+    // Career Path button scroll to form
+    (function () {
+      const careerPathBtn = document.getElementById("career-path-btn");
+      const contactSection = document.getElementById("contact");
+      
+      if (careerPathBtn && contactSection) {
+        careerPathBtn.addEventListener("click", () => {
+          contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    })();
+
+    // Apply Now button scroll to form
+    (function () {
+      const applyNowBtn = document.getElementById("apply-now-btn");
+      const contactSection = document.getElementById("contact");
+      
+      if (applyNowBtn && contactSection) {
+        applyNowBtn.addEventListener("click", () => {
+          contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    })();
+
+    // Simple horizontal carousel controls for mobile
+    (function () {
+      const carousels = document.querySelectorAll("[data-carousel]");
+      carousels.forEach((carousel) => {
+        const track = carousel.querySelector(".carousel__track");
+        const prevBtn = carousel.querySelector("[data-carousel-prev]");
+        const nextBtn = carousel.querySelector("[data-carousel-next]");
+
+        if (!track || !prevBtn || !nextBtn) return;
+
+        function updateButtons() {
+          const maxScrollLeft = track.scrollWidth - track.clientWidth;
+          prevBtn.disabled = track.scrollLeft <= 0;
+          nextBtn.disabled = track.scrollLeft >= maxScrollLeft - 1;
+        }
+
+        prevBtn.addEventListener("click", () => {
+          const cardWidth = track.firstElementChild
+            ? track.firstElementChild.getBoundingClientRect().width + 16
+            : track.clientWidth;
+          track.scrollBy({ left: -cardWidth, behavior: "smooth" });
+          setTimeout(updateButtons, 350);
+        });
+
+        nextBtn.addEventListener("click", () => {
+          const cardWidth = track.firstElementChild
+            ? track.firstElementChild.getBoundingClientRect().width + 16
+            : track.clientWidth;
+          track.scrollBy({ left: cardWidth, behavior: "smooth" });
+          setTimeout(updateButtons, 350);
+        });
+
+        track.addEventListener("scroll", updateButtons, { passive: true });
+
+        // Initialize button state
+        updateButtons();
+      });
+    })();
+
+    // Scroll-reveal effect for key blocks
+    (function () {
+      if (!("IntersectionObserver" in window)) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("reveal--visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+    })();
+
+    // Dynamic year in footer
+    document.getElementById("year").textContent =
+      new Date().getFullYear().toString();
+  </script>
+</body>
+</html>
